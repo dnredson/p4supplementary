@@ -1,0 +1,21 @@
+--- original/receiver.py
++++ receiver_tcp.py
+@@ -37,14 +37,11 @@
+     
+ # Function to calculate the delay between the creation and arrival of the packet
+ def calculate_delay(received_timestamp):
+-    current_time = time.time()
++    rx_timestamp = time.time()
+     try:
+-        received_timestamp = float(received_timestamp)
+-        delay = current_time - received_timestamp
+-        
+-        delay = round(delay, 2)
+-       
+-        print(f"Delay: {delay:.2f} ms")  
++        tx_timestamp = float(received_timestamp)
++        delay_ms = (rx_timestamp - tx_timestamp) * 1000.0
++        print(f"{tx_timestamp},{rx_timestamp},{delay_ms}")
+     except ValueError:
+         print("Invalid timestamp received.")
+ 
