@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" font-family="sans-serif" text-anchor="middle"><rect width="100%" height="100%" fill="white"/><text x="360" y="35" font-size="20">Latência média TCP (ms) ± IC nominal de 95%</text>
+<path d="M100 340.0h560" stroke="#ddd"/><text x="55" y="345.0">0</text>
+<path d="M100 288.0h560" stroke="#ddd"/><text x="55" y="293.0">3.463</text>
+<path d="M100 236.0h560" stroke="#ddd"/><text x="55" y="241.0">6.925</text>
+<path d="M100 184.0h560" stroke="#ddd"/><text x="55" y="189.0">10.39</text>
+<path d="M100 132.0h560" stroke="#ddd"/><text x="55" y="137.0">13.85</text>
+<path d="M100 80.0h560" stroke="#ddd"/><text x="55" y="85.0">17.31</text>
+<path d="M160 92.74471290435662V99.36312003193854 M151 92.74471290435662h18 M151 99.36312003193854h18" stroke="#12476b" stroke-width="2"/><circle cx="160" cy="96.0539164681476" r="4" fill="#007970"/><text x="160" y="370">100</text>
+<path d="M305 90.1071231964813V91.32559495842517 M296 90.1071231964813h18 M296 91.32559495842517h18" stroke="#12476b" stroke-width="2"/><circle cx="305" cy="90.71635907745326" r="4" fill="#007970"/><text x="305" y="370">200</text>
+<path d="M450 82.56033656851616V86.71887578023487 M441 82.56033656851616h18 M441 86.71887578023487h18" stroke="#12476b" stroke-width="2"/><circle cx="450" cy="84.6396061743755" r="4" fill="#007970"/><text x="450" y="370">300</text>
+<path d="M595 80.0V81.87904919594223 M586 80.0h18 M586 81.87904919594223h18" stroke="#12476b" stroke-width="2"/><circle cx="595" cy="80.93952459797111" r="4" fill="#007970"/><text x="595" y="370">400</text>
+<text x="360" y="403">Taxa nominal (mensagens/s)</text></svg>
