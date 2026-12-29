@@ -1,0 +1,124 @@
+{
+  "status": "PREPARED ONLY; NOT EXECUTED; requires researcher review and separate explicit authorization",
+  "real_collection_seconds": 1920,
+  "number_of_slices": 32,
+  "slice_seconds": 60,
+  "discard_slices": [
+    1,
+    32
+  ],
+  "analysis_slices": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "duration_policy": "external real-time collection window, independent of original generator nominal batch count; explicit external termination and source packet observation",
+  "protocol_order": "TCP then Custom; activate only one reviewed topology at a time",
+  "receiver_clock": "same VM wall clock; monitor wall/monotonic drift; reject unexplained clock jumps",
+  "statistics": [
+    "per-slice mean",
+    "unweighted mean of 30 slice means",
+    "sample SD between slices ddof=1",
+    "Student t CI95 and CI99 df=29 nominal under independence",
+    "lag autocorrelation 1..10",
+    "median P95 P99 P99.9 maximum of central individual delays",
+    "actual transmitted rate and matched loss including drain"
+  ],
+  "quantiles": "linear interpolation index (n-1)p",
+  "tail_warning": "empirical quantiles; P99.9 resolution depends on number of measured packets",
+  "transmission": "original Poisson functions; per-packet send for native TCP, per-packet sendp for adapted Custom; never persistent transmit sockets",
+  "publication": "procedures and source only; raw measurements remain local unless separately authorized",
+  "conditions": [
+    {
+      "id": "tcp100",
+      "protocol": "tcp",
+      "nominal_rate_msg_s": 100,
+      "real_seconds": 1920,
+      "seed": null,
+      "implementation": "native-L3"
+    },
+    {
+      "id": "tcp200",
+      "protocol": "tcp",
+      "nominal_rate_msg_s": 200,
+      "real_seconds": 1920,
+      "seed": null,
+      "implementation": "native-L3"
+    },
+    {
+      "id": "tcp300",
+      "protocol": "tcp",
+      "nominal_rate_msg_s": 300,
+      "real_seconds": 1920,
+      "seed": null,
+      "implementation": "native-L3"
+    },
+    {
+      "id": "tcp400",
+      "protocol": "tcp",
+      "nominal_rate_msg_s": 400,
+      "real_seconds": 1920,
+      "seed": null,
+      "implementation": "native-L3"
+    },
+    {
+      "id": "custom100",
+      "protocol": "custom",
+      "nominal_rate_msg_s": 100,
+      "real_seconds": 1920,
+      "seed": 142,
+      "implementation": "explicit-historical-adapter-L2-per-packet"
+    },
+    {
+      "id": "custom200",
+      "protocol": "custom",
+      "nominal_rate_msg_s": 200,
+      "real_seconds": 1920,
+      "seed": 242,
+      "implementation": "explicit-historical-adapter-L2-per-packet"
+    },
+    {
+      "id": "custom300",
+      "protocol": "custom",
+      "nominal_rate_msg_s": 300,
+      "real_seconds": 1920,
+      "seed": 342,
+      "implementation": "explicit-historical-adapter-L2-per-packet"
+    },
+    {
+      "id": "custom400",
+      "protocol": "custom",
+      "nominal_rate_msg_s": 400,
+      "real_seconds": 1920,
+      "seed": 442,
+      "implementation": "explicit-historical-adapter-L2-per-packet"
+    }
+  ]
+}
