@@ -18,6 +18,10 @@ A função Poisson é mantida textualmente/por AST. O Custom conserva seu laço 
 
 O receptor mantém seus callbacks históricos com correção explícita do cálculo e unidades. A observação de campos é realizada depois do callback em `custom_observer.py`, sem acrescentar trabalho antes do timestamp de recepção. O TXT preserva inclusive o rótulo legado `seconds` impresso pelo receptor adaptado após receber um valor já em ms; o CSV calcula `(rx_ns - tx_ns)/1e6` e é a fonte de unidade válida. Duas linhas de atraso no TXT não significam dois pacotes: duplicatas são verificadas por identidade de timestamp.
 
+Registrar as opções de logging de cada switch e protocolo. O caminho TCP nativo usa `--log-console`; o setup Custom preservado não usa essa opção. A diferença de logging, assim como os caminhos L3 e L2, é um fator de confusão para atribuir diferenças ao protocolo. Não normalizar esse fator silenciosamente durante uma reprodução; qualquer investigação comparativa adicional precisa ser identificada separadamente.
+
+Se a VM reiniciar depois das coletas, recuperar os arquivos e inspecionar os containers parados por leitura/`docker cp`. Não iniciar containers apenas para exportar resultados: veth e namespaces podem precisar de reconstrução. Registrar o novo boot e conferir novamente fontes, P4 e manifestos, preservando os brutos anteriores.
+
 **Ordem e execução dos pilotos**
 
 Antes de qualquer piloto, inventariar processos, verificar ausência de Codex e de outros geradores, conferir pipeline, imagens, fontes e contadores. Para TCP, usar o `native-tcp/script.sh` e `native-tcp/medir.sh` históricos do pacote validado, com dois hosts e dois switches. Não modificar o generator.py dentro da imagem. O receptor TCP usa somente a correção de timestamp/unidade já registrada no checkpoint. Validar três ICMP com TTL 62 e executar um funcional separado.
